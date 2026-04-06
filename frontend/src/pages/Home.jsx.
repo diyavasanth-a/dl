@@ -1,0 +1,69 @@
+import React, { useState } from 'react';
+import { Mail, ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+
+const Home = () => {
+  const navigate = useNavigate();
+  const [hoveredBrand, setHoveredBrand] = useState(null);
+
+  const brandCovers = [
+    { name: 'AERON', category: 'TECHNOLOGY' },
+    { name: 'VYRA', category: 'WELLNESS' },
+    { name: 'NOXEL', category: 'LIFESTYLE' }
+  ];
+
+  const services = [
+    'Logo Design',
+    'Brand Identity Development',
+    'Packaging Design',
+    'Website Design & Development'
+  ];
+
+  return (
+    <div className="min-h-screen bg-white text-black">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm border-b border-gray-100">
+        <div className="max-w-7xl mx-auto px-8 py-6 flex justify-between items-center">
+          <img src="/diyaluxe-logo.jpg" alt="DiyaLuxe" className="h-16 md:h-20 lg:h-24 object-contain" />
+          <a href="mailto:diyaluxe@gmail.com" className="text-sm hover:opacity-60 transition-opacity duration-300">Contact</a>
+        </div>
+      </header>
+
+      <section className="min-h-screen flex items-center justify-center px-8 pt-24">
+        <div className="max-w-5xl text-center">
+          <div className="mb-16">
+            <img src="/diyaluxe-logo.jpg" alt="DiyaLuxe" className="w-full max-w-2xl mx-auto h-auto object-contain" />
+          </div>
+          <h1 className="text-7xl md:text-8xl lg:text-9xl font-bold leading-none mb-8 tracking-tight">REIMAGINED FOR<br />MAXIMUM ROI</h1>
+          <p className="text-xl md:text-2xl text-gray-600 mb-6 max-w-3xl mx-auto">We redesign brands to perform — not just to look better.</p>
+        </div>
+      </section>
+
+      <section className="py-32 px-8">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-8">
+            {brandCovers.map((brand, index) => (
+              <div key={index} onMouseEnter={() => setHoveredBrand(index)} onMouseLeave={() => setHoveredBrand(null)} className="group relative aspect-[3/4] border border-gray-200 cursor-pointer transition-all duration-500 hover:border-gray-400">
+                <div className="absolute inset-0 flex flex-col justify-between p-8">
+                  <p className="text-xs tracking-widest text-gray-400 mb-2">{brand.category}</p>
+                  <div>
+                    <h3 className="text-3xl font-bold mb-4">{brand.name}</h3>
+                    <ArrowRight className={`w-6 h-6 transition-transform duration-300 ${hoveredBrand === index ? 'translate-x-2' : ''}`} />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <footer className="py-12 px-8 bg-black text-white border-t border-gray-900">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+          <img src="/diyaluxe-logo.jpg" alt="DiyaLuxe" className="h-12 md:h-14 object-contain" />
+          <div className="text-sm text-gray-500">© {new Date().getFullYear()} DiyaLuxe. All rights reserved.</div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default Home;
